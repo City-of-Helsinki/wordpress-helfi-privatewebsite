@@ -2,6 +2,26 @@
 
 namespace CityOfHelsinki\WordPress\PrivateWebsite;
 
+/**
+ * Whether the content is available only to logged in users.
+ */
+function protection_enabled(): bool {
+	$settings = get_option( 'helsinki-privatewebsite-settings', array() );
+
+	return 'on' === ( $settings['login-page-enabled'] ?? '' );
+}
+
+/**
+ * Redirect to the login page, which returns the user to the current URL.
+ */
+function redirect_to_login(): never {
+	nocache_headers();
+	$base_url = ( isset($_SERVER['HTTPS']) && $_SERVER['HTTPS']=='on' ? 'https' : 'http' ) . '://' .  $_SERVER['HTTP_HOST'];
+	$forwarding_url = urlencode($base_url . $_SERVER["REQUEST_URI"]);
+	wp_redirect( trailingslashit( home_url() ) . '?query=' . $forwarding_url , 302 );
+	exit;
+}
+
 function debug_enabled() {
 	return defined( 'WP_DEBUG' ) && WP_DEBUG;
 }

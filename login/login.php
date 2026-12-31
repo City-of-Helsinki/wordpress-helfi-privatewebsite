@@ -4,17 +4,11 @@ namespace CityOfHelsinki\WordPress\PrivateWebsite;
 
 add_action( 'template_include', __NAMESPACE__ . '\\helsinki_privatewebsite_login_template', 999998 );
 function helsinki_privatewebsite_login_template( $template ) {
-	$settings = get_option('helsinki-privatewebsite-settings', array());
-	$login_enabled = isset($settings['login-page-enabled']) ? $settings['login-page-enabled'] : '';
-	if ( is_user_logged_in() || $login_enabled !== 'on' ) {
+	if ( is_user_logged_in() || ! protection_enabled() ) {
 		return $template;
 	}
 	if (!is_home() && !is_front_page()) {
-		nocache_headers();
-		$base_url = ( isset($_SERVER['HTTPS']) && $_SERVER['HTTPS']=='on' ? 'https' : 'http' ) . '://' .  $_SERVER['HTTP_HOST'];
-		$forwarding_url = urlencode($base_url . $_SERVER["REQUEST_URI"]);
-		wp_redirect( trailingslashit( home_url() ) . '?query=' . $forwarding_url , '302' );
-		exit;
+		redirect_to_login();
 	}
 	helsinki_login_hooks();
 	return PLUGIN_PATH . 'login/index.php';

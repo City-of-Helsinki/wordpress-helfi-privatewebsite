@@ -17,6 +17,13 @@ By default the frontend login will be enabled automatically on plugin activation
 
 Restriction to media files is enabled alongside the login page. This means enabling the frontend login will also enable restriction to media files, and vice versa. 
 
+### Media files
+The plugin adds its rules to the `.htaccess` file in the uploads directory. The rules send requests for media files to WordPress, which checks the login and sends the file. No PHP files are placed in uploads, so the server can deny PHP execution there.
+
+- Requires Apache with `mod_rewrite`, and an `AllowOverride` that permits rewrite rules (`FileInfo`) in the uploads directory. Nginx does not read `.htaccess` files, so media files are not protected on it.
+- The site logo and site icon are public, because they are shown on the login page. Use the `helsinki_privatewebsite_public_attachments` filter to change the list of public attachment IDs.
+- Browsers may cache media files for a day. Shared caches may not store them.
+
 Further configuration to the login page can be performed in the `Helsinki Private Website` admin submenu, such as adding additional information to the login page or disabling/re-enabling the login page.
 
 ## Conflicts
