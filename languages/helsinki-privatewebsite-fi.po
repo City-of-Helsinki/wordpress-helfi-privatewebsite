@@ -137,3 +137,11 @@ msgstr "Käyttäjätunnus tai sähköpostiosoite"
 #: login/login.php:210
 msgid "We have sent e-mail instructions for changing the password."
 msgstr "Lähetimme sinulle ohjeet sähköpostiin salasanan vaihtamista varten."
+
+#: media-access/class-media-access-hooks.php
+msgid "You are not allowed to view this file."
+msgstr "Sinulla ei ole oikeutta katsoa tätä tiedostoa."
+
+#: media-access/class-media-access-hooks.php
+msgid "Media files are not protected: the .htaccess file in the uploads directory could not be written."
+msgstr "Mediatiedostoja ei ole suojattu: uploads-kansion .htaccess-tiedostoa ei voitu kirjoittaa."

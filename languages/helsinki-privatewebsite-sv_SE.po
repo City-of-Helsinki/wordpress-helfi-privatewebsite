@@ -134,3 +134,11 @@ msgstr "Användarnamn eller e-postadress"
 #: login/login.php:210
 msgid "We have sent e-mail instructions for changing the password."
 msgstr ""
+
+#: media-access/class-media-access-hooks.php
+msgid "You are not allowed to view this file."
+msgstr "Du har inte behörighet att visa den här filen."
+
+#: media-access/class-media-access-hooks.php
+msgid "Media files are not protected: the .htaccess file in the uploads directory could not be written."
+msgstr "Mediefilerna är inte skyddade: .htaccess-filen i katalogen uploads kunde inte skrivas."
