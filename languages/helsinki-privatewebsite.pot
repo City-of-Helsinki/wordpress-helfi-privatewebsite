@@ -135,3 +135,11 @@ msgstr ""
 #: login/login.php:210
 msgid "We have sent e-mail instructions for changing the password."
 msgstr ""
+
+#: media-access/class-media-access-hooks.php
+msgid "You are not allowed to view this file."
+msgstr ""
+
+#: media-access/class-media-access-hooks.php
+msgid "Media files are not protected: the .htaccess file in the uploads directory could not be written."
+msgstr ""
