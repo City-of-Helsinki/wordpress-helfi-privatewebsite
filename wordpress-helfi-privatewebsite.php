@@ -3,7 +3,7 @@
 /**
   * Plugin Name: Helsinki Private Website
   * Description: Hides the website content behind a login.
-  * Version: 2.0.1
+  * Version: 2.1.0
   * License: GPLv3
   * Requires at least: 5.7
   * Requires PHP: 8.2
@@ -53,8 +53,8 @@ function plugin_deactivate() {
 	/**
 	 * Media Access
 	 */
-	require_once 'media-access/manage.php';
-	privatewebsite_remove_media_restriction_files();
+	require_once 'media-access/media-access.php';
+	MediaAccess\create_uploads_htaccess()->uninstall();
 }
 
 
@@ -68,7 +68,9 @@ function init() {
 	require_once 'functions.php';
 	require_once 'userrole/privateuser.php';
 	require_once 'settings/settings.php';
-	require_once 'media-access/manage.php';
+	require_once 'media-access/feeds.php';
+	require_once 'media-access/media-access.php';
+	MediaAccess\create_media_access_hooks()->register();
 	require_once 'login/login.php';
 
 	/**
